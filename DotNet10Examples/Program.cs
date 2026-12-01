@@ -132,7 +132,9 @@ internal static class Program
             }
 
             Console.WriteLine($"\n{selected.Number}. {selected.Title} → {selected.Run.Method.DeclaringType!.Name}.{selected.Run.Method.Name}");
+            Console.Clear();
             await selected.Run();
+            Console.WriteLine();
             if (!Console.IsInputRedirected)
             {
                 Console.Write("Naciśnij Enter, aby wrócić do menu...");
