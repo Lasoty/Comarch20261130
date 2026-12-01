@@ -9,8 +9,32 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="Examples\T4Templates\Flags.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Flags.tt</DependentUpon>
+    </None>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
     <PackageReference Include="Mono.TextTemplating" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Examples\T4Templates\Flags.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Flags.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Examples\T4Templates\Flags.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Flags.tt</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>
