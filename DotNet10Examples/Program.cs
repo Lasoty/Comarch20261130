@@ -25,6 +25,7 @@ using DotNet10ExamplesStarter.Examples.NamedOptionalArguments;
 using DotNet10ExamplesStarter.Examples.ObjectAndCollectionInitializers;
 using DotNet10ExamplesStarter.Examples.PartialClassesMethods;
 using DotNet10ExamplesStarter.Examples.PatternMatching;
+using DotNet10ExamplesStarter.Examples.PrimaryConstructor;
 using DotNet10ExamplesStarter.Examples.Ranges;
 using DotNet10ExamplesStarter.Examples.ReflectionAttributes;
 using DotNet10ExamplesStarter.Examples.SharedCounter;
@@ -78,7 +79,9 @@ internal static class Program
         new(31, "http", "zamowienie-http", "Pobranie zamówienia przez HTTP", DistributedCommunicationExample.Run),
         new(32, "zaleznosci", "zegar-i-konstruktor", "Zegar jako jawna zależność", DependencyInjectionExample.Run),
         new(33, "zaleznosci", "dekorator-uslugi", "Dekorator logujący usługę", AspectOrientedProgrammingExample.Run),
-        new(34, "testowanie", "raport-ze-stalym-czasem", "Raport ze stałym czasem w teście AAA", UnitTestsAaaExample.Run)
+        new(34, "testowanie", "raport-ze-stalym-czasem", "Raport ze stałym czasem w teście AAA", UnitTestsAaaExample.Run),
+        new(35, "jezyk-csharp", "primary-constructor", "Konstruktor podstawowy", PrimaryConstructorExample.Run),
+
     ];
 
     private static async Task<int> Main(string[] args)
