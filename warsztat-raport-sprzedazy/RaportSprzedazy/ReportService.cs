@@ -19,19 +19,26 @@ public sealed class ReportService(
             rows);
     }
 
-    public Task<Order[]> LoadOrdersAsync(CancellationToken token)
+    public async Task<Order[]> LoadOrdersAsync(CancellationToken token)
     {
-        // TODO 1: Uruchom web.ReadAsync i store.ReadAsync przed oczekiwaniem.
-        // Przekaz token obu zrodlom, uzyj Task.WhenAll i polacz wyniki.
-        _ = web;
-        _ = store;
-        throw new NotImplementedException("TODO 1: pobieranie obu eksportow.");
+        Task<Order[]> webOrders = web.ReadAsync(token);
+        Task<Order[]> storeOrders = store.ReadAsync(token);
+        Order[][] batches = await Task.WhenAll(webOrders, storeOrders);
+        return batches.SelectMany(batch => batch).ToArray();
     }
 
     public static RegionRow[] BuildRows(IEnumerable<Order> orders, DateOnly day)
     {
-        // TODO 2: Filtruj dzien i status, grupuj po regionie, policz liczbe
-        // zamowien i przychod. Sortuj po przychodzie malejaco, potem po regionie.
-        throw new NotImplementedException("TODO 2: agregacja raportu przez LINQ.");
+        return orders
+            .Where(order => order.Day == day &&
+                            order.Status is OrderStatus.Paid or OrderStatus.Shipped)
+            .GroupBy(order => order.Region)
+            .Select(group => new RegionRow(
+                group.Key,
+                group.Count(),
+                group.Sum(order => order.Lines.Sum(line => line.Quantity * line.UnitPrice))))
+            .OrderByDescending(row => row.Revenue)
+            .ThenBy(row => row.Region, StringComparer.Ordinal)
+            .ToArray();
     }
 }

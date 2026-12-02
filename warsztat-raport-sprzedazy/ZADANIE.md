@@ -1,5 +1,9 @@
 # Raport sprzedaży z dwóch kanałów — 40 minut
 
+> To oryginalna treść zadania dla startera w `..\warsztat-raport-sprzedazy`.
+> W tej kopii znajduje się gotowe rozwiązanie z testami NUnit, a nie konsolowym
+> programem sprawdzającym. Aktualne polecenia uruchomienia są w `ROZWIAZANIE.md`.
+
 ## Cel biznesowy
 
 Sklep prowadzi sprzedaż internetową i stacjonarną. Dział finansowy potrzebuje jednego
